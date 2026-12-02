@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dash Echo Circuit Check: say Hey Echo and get a fast AI diagnosis of the circuit in front of you, spoken out loud, hands-free.">
+<title>Dash Echo Circuit Check | Hey Echo, what’s wrong with my circuit?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161513;--soft:#4a463f;--paper:#f3efe6;--card:#fffcf8;--line:rgba(22,21,19,.13);--heat:#e23d12;--ok:#1f8a4c;
+--font:"Outfit","Segoe UI",system-ui,sans-serif;--disp:"Syne","Outfit",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f3efe6;--soft:#b9b3a6;--paper:#141311;--card:#1e1c19;--line:rgba(243,239,230,.15)}}
+:root[data-theme="dark"]{--ink:#f3efe6;--soft:#b9b3a6;--paper:#141311;--card:#1e1c19;--line:rgba(243,239,230,.15)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--font);padding-bottom:84px;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.035em;line-height:1.02;margin:0}
+p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:0 auto;padding:12px 18px;font-family:var(--disp);font-weight:800;font-size:17px}
+.nav small{font:500 13px var(--font);color:var(--soft);margin-left:6px}
+.pill{background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:9px 16px;font:600 14px var(--font);cursor:pointer}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 84%;max-width:420px;scroll-snap-align:center;aspect-ratio:4/5;border-radius:26px;color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.sl h3{font-size:25px}.sl p{font-size:14px;opacity:.9;margin-top:6px}
+.sl svg{width:100%;max-height:44%}
+.tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.big{font-family:var(--disp);font-size:76px;font-weight:800;line-height:.95;letter-spacing:-.04em}
+.s1{background:linear-gradient(155deg,#0b1a14,#0f5a3a)}.s2{background:linear-gradient(155deg,#7d1e08,#e23d12)}
+.s3{background:linear-gradient(155deg,#0f2a44,#2068b3)}.s4{background:linear-gradient(155deg,#0c3b2a,#1f8a4c)}
+.s5{background:linear-gradient(155deg,#2c1b4c,#6c40c6)}.s6{background:linear-gradient(155deg,#3a2a06,#c98a10)}
+.cnt{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px 0 2px}
+.cnt i{width:6px;height:6px;border-radius:9px;background:var(--line);transition:.25s}.cnt i.on{width:20px;background:var(--heat)}
+h1{font-size:clamp(34px,10.5vw,52px);margin:16px 0 10px}h1 span{color:var(--heat)}
+.lede{font-size:17px;color:var(--soft);margin-bottom:14px}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.price b{font:800 30px var(--disp)}.price s{color:var(--soft)}.price em{font-style:normal;font-weight:600;color:var(--ok);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--heat);color:#fff;font:600 18px var(--font);padding:17px;cursor:pointer;box-shadow:0 12px 28px rgba(226,61,18,.3)}
+.btn:active{transform:scale(.98)}
+.fine{font-size:12.5px;color:var(--soft);text-align:center;margin-top:9px}
+.trust{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.trust span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--soft)}
+section{padding:46px 0 0}
+.eye{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--heat);margin-bottom:8px}
+h2{font-size:clamp(28px,8vw,38px);margin-bottom:12px}
+.sub{color:var(--soft);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:10px}
+.stat{display:flex;gap:14px;align-items:center}.stat b{font:800 34px var(--disp);color:var(--heat);min-width:84px;letter-spacing:-.03em}.stat span{font-size:14.5px;color:var(--soft)}
+.src{font-size:12px;color:var(--soft);margin-top:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 16px;font:500 14px var(--font);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.say{background:var(--heat);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 14px;font-weight:500;margin-left:auto;max-width:90%;width:fit-content}
+.hear{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:13px 15px;margin-top:10px;max-width:94%}
+.hear .k{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:3px}
+.hear b.r{color:var(--heat)}.hear b.g{color:var(--ok)}
+.phone{margin-top:12px;background:#161513;color:#fff;border-radius:22px;padding:14px;font-size:14px}
+.phone div{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}.phone div:last-child{border:0}
+.story{font:700 21px/1.3 var(--disp);letter-spacing:-.02em}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;margin-bottom:16px}
+.steps li:before{content:counter(s);flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 15px var(--disp)}
+.steps b{display:block}.steps span{color:var(--soft);font-size:15px}
+.bar{height:34px;border-radius:10px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:600;font-size:14px;margin-top:8px;white-space:nowrap}
+.limit{border-left:4px solid var(--heat);padding:2px 0 2px 14px;margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer}details p{color:var(--soft);margin-top:8px;font-size:15px}
+.closer{margin-top:46px;background:var(--ink);color:var(--paper);padding:44px 0;text-align:center}
+.closer h2{color:var(--paper)}.closer p{color:var(--soft);margin-bottom:18px}
+footer{text-align:center;font-size:12px;color:var(--soft);padding:18px}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .3s}
+.buybar.show{transform:none}.buybar b{font:800 20px var(--disp)}.buybar small{display:block;font-size:12px;color:var(--soft)}
+.buybar .btn{width:auto;padding:13px 26px;font-size:16px}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}.mod.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font-size:26px;margin-bottom:8px}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.cmp{display:grid;gap:10px}.cmp .card b{display:block;margin-bottom:4px}.cmp .old{opacity:.85}.cmp .new{border-color:var(--heat)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;background:var(--card)}
+</style>
+</head>
+<body>
+<div class="nav"><div>Dash<small>× Circuit Check</small></div><button class="pill" data-buy>Buy now</button></div>
+
+<div class="car" id="car" aria-label="Product images">
+ <div class="sl s1"><div class="tag">Dash Echo × Circuit Check</div>
+  <svg viewBox="0 0 240 90" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><rect x="14" y="22" width="92" height="46" rx="20"/><rect x="134" y="22" width="92" height="46" rx="20"/><path d="M106 40h28M14 36L2 30M226 36l12-6"/><circle cx="24" cy="30" r="4" fill="#e23d12" stroke="none"/></svg>
+  <div><h3>AI can write your code. Echo can see your circuit.</h3><p>Say “Hey Echo, what’s wrong with this?”</p></div></div>
+ <div class="sl s2"><div class="tag">The problem</div>
+  <svg viewBox="0 0 240 110" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><rect x="20" y="16" width="200" height="78" rx="8"/><path d="M40 40h50M110 40h30M160 40h40M40 70h40M100 70h60M180 70h20"/><circle cx="95" cy="40" r="5" fill="#ffd166" stroke="none"/><path d="M150 36l14 8-14 8z M164 36v16" /></svg>
+  <div><h3>It’s wired. It’s on. Nothing works.</h3><p>One reversed LED or loose jumper can eat an entire evening.</p></div></div>
+ <div class="sl s3"><div class="tag">Step 1 · Ask</div>
+  <svg viewBox="0 0 240 110" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><rect x="20" y="20" width="200" height="70" rx="6"/><path d="M30 38h180M30 72h180" stroke-dasharray="2 6"/><rect x="60" y="44" width="38" height="14" rx="3" fill="#c98a10" stroke="none"/><path d="M70 44v14M78 44v14M86 44v14" stroke="#161513"/><circle cx="150" cy="51" r="10" fill="#e23d12" stroke="none"/></svg>
+  <div><h3>Look at the board. Say “Hey Echo.”</h3><p>Echo takes a photo. Both hands stay on the probes.</p></div></div>
+ <div class="sl s4"><div class="tag">Step 2 · Analyse</div>
+  <div style="font-size:15px;line-height:1.9"><div>👓 Echo captures the photo</div><div>⚡ Groq vision model reads it fast</div><div>🔊 Verdict is spoken in your ear</div></div>
+  <div><h3>Component by component, in seconds.</h3><p>Resistor values, polarity, wiring, likely faults.</p></div></div>
+ <div class="sl s5"><div class="tag">Step 3 · Fix</div>
+  <div style="font-size:15px;line-height:1.8"><div>🔴 LED looks reversed</div><div>🔴 No series resistor</div><div>🟢 Resistor: 1 kΩ ±5%</div><div>💡 Use 220 Ω at 5 V</div></div>
+  <div><h3>The fix, with the maths.</h3><p>Sent to your phone as a clean checklist.</p></div></div>
+ <div class="sl s6"><div class="tag">Why Echo</div><div class="big" style="font-size:54px">Hands<br>free</div>
+  <div><h3>Probe in one hand, iron in the other.</h3><p>No putting things down to type a question.</p></div></div>
+</div>
+<div class="cnt" id="cnt"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="wrap">
+ <h1>Say “Hey Echo.” <span>Get your circuit diagnosed.</span></h1>
+ <p class="lede">Echo photographs the board in front of you, an AI vision model analyses it in seconds, and you hear what’s wrong and how to fix it.</p>
+ <div class="price"><b>₹14,999</b><s>₹24,999</s><em>40% off</em></div>
+ <button class="btn" id="hero-buy" data-buy>Buy now</button>
+ <p class="fine">Demo page · no payment is taken</p>
+ <div class="trust"><span>Hands-free</span><span>Photo-based analysis</span><span>Spoken verdict</span><span>Checklist on your phone</span></div>
+
+ <section>
+  <p class="eye">The problem</p>
+  <h2>AI writes the code. Nobody can see your breadboard.</h2>
+  <p class="sub">Chat assistants are great for code, but a circuit is physical. To ask for help you have to put the probes down, take a photo, upload it and type out what you’re seeing, and you still miss the tiny stuff.</p>
+  <div class="card"><b>Tiny parts, easy mistakes</b><span class="sub" style="margin:0">Resistor colour bands, reversed LEDs and capacitors, one wrong row on a breadboard.</span></div>
+  <div class="card"><b>Slow feedback</b><span class="sub" style="margin:0">Waiting for a lab instructor, a senior or a forum reply, when the lab closes at 5.</span></div>
+  <div class="card"><b>Hands are busy</b><span class="sub" style="margin:0">Soldering, probing, holding a wire in place. Typing is the last thing you can do.</span></div>
+ </section>
+
+ <section>
+  <p class="eye">Try it</p>
+  <h2>Point at the board. Echo talks back.</h2>
+  <div class="tabs" role="tablist" id="tabs">
+   <button role="tab" aria-selected="true" data-i="0">Identify</button><button role="tab" aria-selected="false" data-i="1">Debug</button><button role="tab" aria-selected="false" data-i="2">Polarity</button><button role="tab" aria-selected="false" data-i="3">Calculate</button>
+  </div>
+  <div class="card" id="demo" aria-live="polite"></div>
+  <p class="src">Sample conversations to show the idea. Real answers depend on photo quality.</p>
+ </section>
+
+ <section>
+  <p class="eye">Who it’s for</p>
+  <p class="story">Aarav, 20, is a second-year electronics student. His project is due tomorrow, the LED won’t light, and the lab is closed.</p>
+  <p class="sub" style="margin-top:12px">Also for makers, hobbyists, and junior repair technicians who want a patient second pair of eyes that never gets bored of the same question.</p>
+  <div class="chips"><span>ECE / EEE students</span><span>Arduino makers</span><span>Hobbyists</span><span>Repair techs</span></div>
+ </section>
+
+ <section>
+  <p class="eye">How it works</p>
+  <h2>Four moves. No typing.</h2>
+  <ol class="steps">
+   <li><div><b>Say “Hey Echo.”</b><span>Noise-cancelling mics catch you over a noisy lab.</span></div></li>
+   <li><div><b>Echo takes a photo.</b><span>The glasses capture still photos only, no live video.</span></div></li>
+   <li><div><b>Groq vision analyses it.</b><span>The image goes to a Groq-hosted vision model for a fast read of parts, wiring and likely faults.</span></div></li>
+   <li><div><b>You hear it, then check it.</b><span>The verdict is spoken through open-ear speakers, and the report with the maths lands on your phone.</span></div></li>
+  </ol>
+ </section>
+
+ <section>
+  <p class="eye">Old way vs Echo</p>
+  <h2>Keep your hands where they belong.</h2>
+  <div class="cmp">
+   <div class="card old"><b>Before</b><span class="sub" style="margin:0">Put the probes down → open the phone → take a photo → upload → type a question → read the reply → pick the probes up again.</span></div>
+   <div class="card new"><b>With Echo</b><span class="sub" style="margin:0">“Hey Echo, what’s wrong with this?” → listen → keep working.</span></div>
+  </div>
+ </section>
+
+ <section>
+  <p class="eye">Honest limits</p>
+  <h2>What it won’t do.</h2>
+  <div class="limit"><b>It reads photos, not voltages.</b> Confirm with a multimeter before you trust a diagnosis.</div>
+  <div class="limit"><b>Poor light, poor reading.</b> Colour bands and tiny part markings need a clear, well-lit shot.</div>
+  <div class="limit"><b>Low-voltage work only.</b> Never rely on it for mains or high-voltage safety.</div>
+ </section>
+
+ <section>
+  <p class="eye">Questions</p>
+  <h2>Before you order.</h2>
+  <details><summary>Does it work on PCBs as well as breadboards?</summary><p>It’s built for breadboards, Arduino-style projects and simple PCBs. Dense boards with tiny SMD parts are harder to read from a photo.</p></details>
+  <details><summary>Does it record video?</summary><p>No. Echo takes still photos only, when you ask. There’s no live video streaming.</p></details>
+  <details><summary>Will it work with my prescription?</summary><p>Dash offers prescription-ready frames. Check lens options on the Dash store.</p></details>
+  <details><summary>Is this a live product?</summary><p>This is a concept page for the Dash Glasses partner programme. No payment is taken.</p></details>
+ </section>
+</div>
+
+<div class="closer"><div class="wrap">
+ <h2>Stop guessing. Ask Echo.</h2><p>Dash Echo Circuit Check · ₹14,999</p>
+ <button class="btn" data-buy>Buy now</button></div></div>
+<footer>Concept page for the Dash Glasses partnership programme. Not an official Dash Glasses listing.</footer>
+
+<div class="buybar" id="bb"><div><b>₹14,999</b><small>Dash Echo Circuit Check</small></div><button class="btn" data-buy>Buy now</button></div>
+<div class="mod" id="mod"><div class="sheet"><h3>Demo checkout</h3><p class="sub">This is a prototype, so no payment is taken. In the live version this goes to Dash’s secure checkout.</p><button class="btn" id="ok">Got it</button><button class="btn ghost" id="x">Close</button></div></div>
+
+<script>
+(function(){
+var c=document.getElementById('car'),d=document.querySelectorAll('#cnt i');
+c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/(c.children[0].offsetWidth+10));d.forEach(function(e,k){e.className=k===i?'on':''})},{passive:true});
+var D=[
+ {s:'Hey Echo, what resistor is this?',h:'Brown, black, red, gold. That’s <b class="g">1 kΩ with 5% tolerance.</b> Check it matches your schematic.',p:['🟢 R1: 1 kΩ ±5%','❓ Confirm with a multimeter if the light is poor']},
+ {s:'Hey Echo, why isn’t my LED lighting?',h:'The LED looks connected backwards, and I can’t see a series resistor. <b class="r">Flip the LED</b> and add a resistor before powering on.',p:['🔴 LED polarity looks reversed','🔴 No series resistor visible','💡 Longer leg goes to positive']},
+ {s:'Hey Echo, is this capacitor placed right?',h:'The stripe on the electrolytic capacitor is on the positive rail side. <b class="r">That looks reversed.</b> Power off and flip it.',p:['🔴 Capacitor polarity reversed','💡 Stripe side goes to ground']},
+ {s:'Hey Echo, what resistor for this LED at 5 volts?',h:'For a 2 volt LED at about 20 milliamps, you need roughly 150 ohms. <b>Use 220 Ω</b> for a safe margin, which gives about 14 milliamps.',p:['🧮 (5 − 2) V ÷ 20 mA = 150 Ω','🟢 Pick 220 Ω → ~13.6 mA']}
+];
+var demo=document.getElementById('demo');
+function show(i){var x=D[i];demo.innerHTML='<div class="say">“'+x.s+'”</div><div class="hear"><span class="k">Echo says</span>'+x.h+'</div><div class="phone">'+x.p.map(function(t){return '<div>'+t+'</div>'}).join('')+'</div>'}
+show(0);
+var tabs=document.querySelectorAll('#tabs button');
+tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(t){t.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');show(+b.dataset.i)}});
+var m=document.getElementById('mod');function o(){m.classList.add('show')}function z(){m.classList.remove('show')}
+document.querySelectorAll('[data-buy]').forEach(function(b){b.addEventListener('click',o)});
+document.getElementById('ok').onclick=z;document.getElementById('x').onclick=z;m.onclick=function(e){if(e.target===m)z()};
+var bb=document.getElementById('bb'),h=document.getElementById('hero-buy');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){bb.classList.toggle('show',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(h)}else{bb.classList.add('show')}
+})();
+</script>
+</body>
+</html>
